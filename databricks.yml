@@ -1,0 +1,22 @@
+bundle:
+  name: databricks-claude-demo
+
+variables:
+  cluster_id:
+    description: "Existing all-purpose cluster to run tasks on"
+
+targets:
+  dev:
+    default: true
+    workspace:
+      root_path: /Workspace/Projects/${bundle.name}/${bundle.target}
+
+resources:
+  jobs:
+    sample_job:
+      name: "Claude Demo — Sample Notebook"
+      tasks:
+        - task_key: hello
+          existing_cluster_id: ${var.cluster_id}
+          notebook_task:
+            notebook_path: ./notebooks/sample_notebook.py
