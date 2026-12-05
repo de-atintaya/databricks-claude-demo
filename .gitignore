@@ -1,0 +1,8 @@
+# Local secrets / machine-specific config
+.env
+
+# Databricks Asset Bundles local state
+.databricks/
+
+# OS
+.DS_Store
