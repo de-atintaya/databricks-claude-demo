@@ -1,0 +1,29 @@
+# Reference only — this is NOT a file in this repo.
+# The real file lives at ~/.databrickscfg (your home directory), outside any
+# project, and is never committed to git.
+#
+# Each [section] is a named "profile". Pass one with `--profile <name>` on
+# any `databricks` command, or name it DEFAULT to use it automatically.
+
+# --- Personal Access Token --------------------------------------------
+# Auto-generated for you — just run `databricks configure --token` and
+# paste your host + token when prompted. You never need to type this by hand.
+[DEFAULT]
+host  = https://your-workspace-url
+token = dapi1234567890abcdef1234567890ab
+
+# --- OAuth user-to-machine (browser login) ------------------------------
+# Also auto-generated, by `databricks auth login --host <url>`.
+# The actual token is stored in your OS keychain, not in this file —
+# only the host and profile name end up here.
+[oauth-login]
+host = https://your-workspace-url
+
+# --- Service Principal (OAuth M2M) --------------------------------------
+# NOT auto-generated — no CLI command writes this for you, so you add this
+# block by hand. Requires a Premium plan or above to generate the secret.
+# See docs/02a-other-auth-methods.md for how to create the service principal.
+[service-principal]
+host          = https://your-workspace-url
+client_id     = <service-principal-client-id>
+client_secret = <service-principal-oauth-secret>
